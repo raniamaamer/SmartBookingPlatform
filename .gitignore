@@ -1,0 +1,21 @@
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Dossiers IDE
+.idea/
+.vscode/
+*.project
+*.classpath
+.settings/
+
+# Fichiers de compilation
+target/
+*.jar
+*.war
+
+# Logs
+*.log
+
+# Configuration locale
+application-local.properties
