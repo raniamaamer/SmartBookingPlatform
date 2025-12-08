@@ -3,14 +3,17 @@ package com.smartbooking.smartbookingplatform.domain.model;
 import java.time.LocalDateTime;
 import com.smartbooking.smartbookingplatform.infrastructure.state.PendingState;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 public class Reservation {
     private String id;
     private Client client;
     private Provider provider;
     private ServiceOffering service;
     private LocalDateTime slot;
-    private ReservationState state = new PendingState();
-
+    @JsonIgnore // ← Empêche Jackson de sérialiser cet attribut
+    private ReservationState state = new PendingState(); 
+    
     public Reservation(String id, Client client, Provider provider, ServiceOffering service, LocalDateTime slot) {
         this.id = id;
         this.client = client;
